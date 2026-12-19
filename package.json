@@ -1,0 +1,11 @@
+{
+  "name": "cityforge",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "CityForge - a living isometric city simulation that runs in the browser.",
+  "scripts": {
+    "start": "node serve.mjs",
+    "test": "node --test tests/"
+  }
+}

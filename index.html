@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>CityForge — a living papercraft city</title>
+  <meta name="description" content="CityForge is a golden-hour, isometric city simulation that runs entirely in your browser. Draw roads, zone neighborhoods, connect monorail lines and watch residents live." />
+  <meta name="theme-color" content="#1b1a2e" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M20 4l15 8.5v15L20 36 5 27.5v-15z' fill='%23f0a35e'/%3E%3Cpath d='M20 20l15-7.5v15L20 36z' fill='%23c9645b'/%3E%3Cpath d='M20 20L5 12.5v15L20 36z' fill='%237a3f48'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div id="app">
+    <canvas id="scene" aria-label="CityForge city view"></canvas>
+    <div class="sky-fallback" aria-hidden="true"></div>
+
+    <!-- ============================ Top bar ============================ -->
+    <header class="topbar" id="topbar">
+      <div class="topbar-card brand-card glass">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 40 40">
+            <path d="M20 4l15 8.5v15L20 36 5 27.5v-15z" fill="#f2a45c" />
+            <path d="M20 20l15-7.5v15L20 36z" fill="#c9645b" />
+            <path d="M20 20L5 12.5v15L20 36z" fill="#7a3f48" />
+            <path d="M10.5 19.5l6 3.3v7.6l-6-3.3z" fill="#ffe3a8" opacity=".9" />
+            <path d="M24 24.4l5.5-2.8v5.6L24 30z" fill="#ffd18a" opacity=".8" />
+            <path d="M24 17.8l5.5-2.8v3.2L24 21z" fill="#fff0cc" opacity=".55" />
+            <path d="M13 12.5l7-3.5 7 3.5-7 3.6z" fill="#ffe0a2" opacity=".55" />
+          </svg>
+        </div>
+        <div class="brand-text">
+          <div class="brand-row">
+            <span class="brand-word">CityForge</span>
+            <span class="mode-chip" id="modeChip">Starter</span>
+          </div>
+          <input id="cityName" class="city-name" value="Aurora Bay" spellcheck="false" autocomplete="off" aria-label="City name" maxlength="26" />
+        </div>
+      </div>
+
+      <div class="topbar-card time-card glass" role="group" aria-label="Time controls">
+        <button class="icon-btn" id="rewindBtn" type="button" title="Rewind to the last snapshot (R)" aria-label="Rewind time">
+          <svg viewBox="0 0 24 24"><path d="M11 7l-5 5 5 5M18 7l-5 5 5 5" /></svg>
+        </button>
+        <div class="clock" aria-live="off">
+          <div class="phase-orb" id="phaseOrb" aria-hidden="true">
+            <span class="orb-sun"></span>
+            <span class="orb-glow"></span>
+          </div>
+          <div class="clock-text">
+            <span class="clock-time" id="clockTime">07:35</span>
+            <span class="clock-sub"><span id="clockDay">Day 1 · Mon</span><i></i><span id="phaseName">Morning</span></span>
+          </div>
+        </div>
+        <div class="speed-group" role="group" aria-label="Simulation speed">
+          <button class="speed-btn" data-speed="0" id="pauseBtn" type="button" title="Pause / resume (Space)" aria-label="Pause or resume">
+            <svg class="ico-pause" viewBox="0 0 24 24"><path d="M8.5 6v12M15.5 6v12" /></svg>
+            <svg class="ico-play" viewBox="0 0 24 24"><path d="M8 5.5l11 6.5-11 6.5z" /></svg>
+          </button>
+          <button class="speed-btn speed-num active" data-speed="1" type="button" title="Normal speed">1×</button>
+          <button class="speed-btn speed-num" data-speed="2" type="button" title="Double speed">2×</button>
+          <button class="speed-btn speed-num" data-speed="4" type="button" title="Quad speed">4×</button>
+        </div>
+      </div>
+
+      <div class="topbar-card right-card glass">
+        <div class="stats" role="group" aria-label="City vitals">
+          <div class="stat" id="statMoney" title="City funds">
+            <span class="stat-ico money-ico">$</span>
+            <div class="stat-body"><span class="stat-label">Funds</span><strong id="moneyVal">$180,000</strong></div>
+          </div>
+          <div class="stat" id="statPop" title="Residents">
+            <span class="stat-ico"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3" /><path d="M3.5 19c.6-3.4 2.8-5.2 5.5-5.2s4.9 1.8 5.5 5.2" /><circle cx="17" cy="9.5" r="2.3" /><path d="M15.6 14.3c2.6-.2 4.5 1.4 4.9 4.2" /></svg></span>
+            <div class="stat-body"><span class="stat-label">Residents</span><strong id="popVal">0</strong></div>
+          </div>
+          <div class="stat" id="statHappy" title="Happiness">
+            <span class="stat-ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" /><path d="M8.6 14.3c.9 1.4 2.1 2.1 3.4 2.1s2.5-.7 3.4-2.1M9 9.6h.01M15 9.6h.01" /></svg></span>
+            <div class="stat-body"><span class="stat-label">Happiness</span><strong id="happyVal">72</strong></div>
+          </div>
+        </div>
+        <div class="menu-group" role="group" aria-label="City menu">
+          <button class="menu-btn" id="btnNew" type="button" title="Start a new city">
+            <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" /></svg><span>New</span>
+          </button>
+          <button class="menu-btn" id="btnSave" type="button" title="Save city to a slot">
+            <svg viewBox="0 0 24 24"><path d="M5 4h11l3 3v13H5z" /><path d="M8 4v5h7V4M8 20v-6h8v6" /></svg><span>Save</span>
+          </button>
+          <button class="menu-btn" id="btnLoad" type="button" title="Load, import or export a city">
+            <svg viewBox="0 0 24 24"><path d="M3.5 7.5h6l2 2.2h9v9.8h-17z" /><path d="M3.5 7.5V5.8h5.2l1.6 1.7" /></svg><span>Load</span>
+          </button>
+          <button class="menu-btn" id="btnHelp" type="button" title="How to play">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><path d="M9.4 9.3a2.7 2.7 0 115 1.5c-.7 1-2.4 1.3-2.4 3M12 17.2h.01" /></svg><span>Help</span>
+          </button>
+          <button class="menu-btn panel-toggle" id="btnPanel" type="button" title="City pulse panel">
+            <svg viewBox="0 0 24 24"><path d="M4 18l5-7 4 4 6-9" /><path d="M4 20.5h16" /></svg><span>Pulse</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- ============================ Left tools ============================ -->
+    <aside class="toolbar glass" id="toolbar" role="toolbar" aria-label="Build tools" aria-orientation="vertical"></aside>
+
+    <div class="zoombar glass" role="group" aria-label="Camera">
+      <button class="zoom-btn" id="zoomIn" type="button" title="Zoom in (+)" aria-label="Zoom in">
+        <svg viewBox="0 0 24 24"><path d="M12 6v12M6 12h12" /></svg>
+      </button>
+      <button class="zoom-btn" id="zoomOut" type="button" title="Zoom out (−)" aria-label="Zoom out">
+        <svg viewBox="0 0 24 24"><path d="M6 12h12" /></svg>
+      </button>
+      <button class="zoom-btn" id="zoomReset" type="button" title="Reset view (Home)" aria-label="Reset view">
+        <svg viewBox="0 0 24 24"><path d="M5 11.5L12 5l7 6.5M7.2 10.2V19h9.6v-8.8" /></svg>
+      </button>
+    </div>
+
+    <!-- ============================ Right panel ============================ -->
+    <aside class="side-panel glass" id="sidePanel" aria-label="City pulse">
+      <div class="panel-scroll" id="panelScroll"></div>
+    </aside>
+
+    <!-- ============================ Rewind banner ============================ -->
+    <div class="rewind-banner glass" id="rewindBanner" hidden>
+      <span class="rewind-ico" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M11 7l-5 5 5 5M18 7l-5 5 5 5" /></svg>
+      </span>
+      <div class="rewind-text">
+        <strong id="rewindTitle">Rewound to Day 1 · 08:00</strong>
+        <span id="rewindSub">Every change you make from here becomes the new timeline.</span>
+      </div>
+      <div class="rewind-actions">
+        <button class="pill-btn ghost" id="rewindResume" type="button">Resume</button>
+        <button class="pill-btn amber" id="rewindPresent" type="button">Return to present</button>
+      </div>
+    </div>
+
+    <!-- ============================ Bottom dock ============================ -->
+    <div class="bottom-dock">
+      <div class="line-bar glass" id="lineBar" hidden>
+        <span class="line-dot" id="lineDot"></span>
+        <div class="line-stops" id="lineStops"></div>
+        <span class="line-cost" id="lineCost">$1,400</span>
+        <button class="pill-btn amber" id="lineFinish" type="button">Open line <kbd>Enter</kbd></button>
+        <button class="pill-btn ghost" id="lineCancel" type="button">Cancel</button>
+      </div>
+      <div class="hint-pill glass" id="hintPill">
+        <span class="hint-key" id="hintKey">1</span>
+        <span id="hintText">Click any tile to see how it shapes the city.</span>
+      </div>
+    </div>
+
+    <div class="toasts" id="toasts" aria-live="polite"></div>
+
+    <!-- ============================ Modal ============================ -->
+    <div class="modal-backdrop" id="modalBackdrop" hidden>
+      <div class="modal-card" id="modalCard" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <button class="modal-close" id="modalClose" type="button" aria-label="Close">
+          <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" /></svg>
+        </button>
+        <div class="modal-body" id="modalBody"></div>
+      </div>
+    </div>
+
+    <div class="loading-veil" id="loadingVeil">
+      <div class="loading-mark">
+        <svg viewBox="0 0 40 40"><path d="M20 4l15 8.5v15L20 36 5 27.5v-15z" fill="#f2a45c" /><path d="M20 20l15-7.5v15L20 36z" fill="#c9645b" /><path d="M20 20L5 12.5v15L20 36z" fill="#7a3f48" /></svg>
+      </div>
+      <p>Folding paper hills…</p>
+    </div>
+
+    <input type="file" id="importFile" accept=".json,application/json" hidden />
+  </div>
+
+  <noscript>
+    <div class="noscript">CityForge needs JavaScript enabled to run.</div>
+  </noscript>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
