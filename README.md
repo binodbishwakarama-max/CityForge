@@ -2,7 +2,9 @@
 
 **CityForge** is a golden-hour, isometric city-simulation game that runs entirely in the browser. Build roads, zone neighborhoods (residential, commercial, industrial), place parks and trees, connect monorail lines, and watch residents live, commute, and thrive.
 
-![CityForge golden-hour diorama](https://raw.githubusercontent.com/binod/cityforge/main/screenshot.png)
+![CityForge golden-hour diorama](https://raw.githubusercontent.com/binodbishwakarama-max/CityForge/main/screenshot.png)
+
+**▶ Play now:** https://binodbishwakarama-max.github.io/CityForge/
 
 > *Warm papercraft city on a floating slab, dramatic dusk/night lights.*
 
@@ -10,17 +12,13 @@
 
 ## Quick start
 
+**Play online:** https://binodbishwakarama-max.github.io/CityForge/
+
+Or run locally — zero dependencies, no build step:
+
 ```bash
-# 1. Install (one-time)
-npm install
-
-# 2. Start the static server
-npm start
-
-# 3. Open http://localhost:5173
-
-# 4. Run tests
-npm test   # 16 tests, all pass
+npm start   # serves http://localhost:5173
+npm test    # 17 tests, all pass
 ```
 
 ---
@@ -115,7 +113,7 @@ Sandbox mode (`Set Sandbox funds`) ignores costs and the daily budget — build 
 
 ## Development
 
-All 16 Node.js tests pass (`npm test`):
+All 17 Node.js tests pass (`npm test`):
 
 | Test | What it covers |
 |------|---------------|
@@ -135,6 +133,7 @@ All 16 Node.js tests pass (`npm test`):
 | Snapshots every two in-game hours match bucket rule | Snapshot system |
 | Save slots, autosave, export/import round-trip | Persistence |
 | Serialized state stable across save/load cycles | Idempotence |
+| Sky palette interpolation & phase names valid all day | Sky/time-of-day |
 
 ### Test helpers
 

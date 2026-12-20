@@ -27,11 +27,11 @@ Warm papercraft city on a floating slab. Dramatic dusk → night lights. Every b
 | **Rewind** | Snapshot every 2 in-game hours. Auto-pause. Resume or Return to present. Structural edits while rewound retire future. |
 | **Responsive UI** | Breaks at 600/820/1040/1140/880px. Toolbar vertical→horizontal. Side panel off-canvas < 1140px. |
 | **Zero deps** | Vanilla JS ES modules. Offline-friendly. Node static server (port 5173). System fonts only. |
-| **16 Node tests** | All pass: city gen, placement, bulldoze, pathfinding, transit, tax, budget, sandbox, commutes, growth, multi-day soak, snapshots, save/load/export/import, serialization idempotence. |
+| **17 Node tests** | All pass: city gen, placement, bulldoze, pathfinding, transit, tax, budget, sandbox, commutes, growth, multi-day soak, snapshots, save/load/export/import, serialization idempotence, sky palette/phase. |
 
 ## HOW TO PLAY
 
-1. **Open** http://localhost:5173 (or download the static files)
+1. **Open** https://binodbishwakarama-max.github.io/CityForge/ (or run locally with `npm start`)
 2. **New** → Choose starter or free build
 3. **Road** (o/drag) → Zone homes/shops/industry next to roads
 4. **Station** (s) → Place 2+ → **Line** (l) → Enter to open
@@ -62,11 +62,13 @@ Warm papercraft city on a floating slab. Dramatic dusk → night lights. Every b
 ## READY TO PLAY?
 
 ```bash
-git clone <this-repo>
-cd cityforge
-npm install
-npm start       # opens http://localhost:5173
-npm test        # 16 tests, all pass
+# Play instantly: https://binodbishwakarama-max.github.io/CityForge/
+
+# Or run locally:
+git clone https://github.com/binodbishwakarama-max/CityForge.git
+cd CityForge
+npm start       # http://localhost:5173
+npm test        # 17 tests, all pass
 ```
 
 ## FEEDBACK ❤️
