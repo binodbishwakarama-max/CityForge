@@ -20,6 +20,17 @@ function parseRgba(s) {
   return [p[0], p[1], p[2], p[3] ?? 1];
 }
 
+export function phaseAt(minutes) {
+  const m = ((minutes % 1440) + 1440) % 1440;
+  if (m < 5 * 60) return 'Night';
+  if (m < 7 * 60) return 'Dawn';
+  if (m < 12 * 60) return 'Morning';
+  if (m < 17 * 60) return 'Afternoon';
+  if (m < 19 * 60 + 30) return 'Golden hour';
+  if (m < 21 * 60) return 'Dusk';
+  return 'Night';
+}
+
 export function skyAt(minutes) {
   const keys = SKY_KEYS;
   const m = ((minutes % 1440) + 1440) % 1440;
@@ -36,17 +47,8 @@ export function skyAt(minutes) {
   const tint = lerpArr(t0, t1, f);
   const night = k0.night + (k1.night - k0.night) * f;
   const warm = k0.warm + (k1.warm - k0.warm) * f;
-  let phase = sky.phase || 'Golden hour';
-  if (m < 320 || m >= 1295) phase = 'Night';
-  else if (m < 425) phase = 'Dawn';
-  else if (m < 700) phase = 'Morning';
-  else if (m < 900) phase = 'Midday';
-  else if (m < 1050) phase = 'Afternoon';
-  else if (m < 1215) phase = 'Golden hour';
-  else phase = 'Dusk';
-  // Boost warmth during golden hour for diorama effect
-  const warmth = phase === 'Golden hour' ? Math.min(1, warm + 0.15) : warm;
-  return { top, mid, bot, tint, tintCss: rgbCss(tint, tint[3]), night, warm: warmth, phase };
+  const phase = phaseAt(m);
+  return { top, mid, bot, tint, tintCss: rgbCss(tint, tint[3]), night, warm, phase };
 }
 function lerpArr(a, b, t) {
   return a.map((v, i) => v + (b[i] - v) * t);

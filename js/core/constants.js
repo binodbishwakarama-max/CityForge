@@ -94,21 +94,14 @@ export const STARTER_MONEY = 180000;
 export const FREE_MONEY = 250000;
 
 export const SKY_KEYS = [
-  { t: 0, top: '#0d0c20', mid: '#1a1a3e', bot: '#161028', tint: 'rgba(10,8,24,0.55)', night: 1, warm: 0.02, phase: 'Deep night' },
-  { t: 20, top: '#1a1a42', mid: '#24246a', bot: '#1d1738', tint: 'rgba(15,10,30,0.5)', night: 0.95, warm: 0.05, phase: 'Late night' },
-  { t: 5 * 60, top: '#1e215a', mid: '#2d3a7a', bot: '#20204a', tint: 'rgba(20,18,45,0.45)', night: 0.85, warm: 0.10, phase: 'Pre-dawn' },
-  { t: 7 * 60, top: '#2a357a', mid: '#3a4a9a', bot: '#25255a', tint: 'rgba(25,35,100,0.35)', night: 0.70, warm: 0.15, phase: 'Dawn' },
-  { t: 12 * 60, top: '#3d50a0', mid: '#4a6aa8', bot: '#303a6a', tint: 'rgba(35,55,130,0.25)', night: 0.50, warm: 0.25, phase: 'Morning' },
-  { t: 14 * 60, top: '#4a68c0', mid: '#5a88d8', bot: '#355090', tint: 'rgba(45,75,155,0.18)', night: 0.35, warm: 0.35, phase: 'Mid-morning' },
-  { t: 16 * 60, top: '#5280d8', mid: '#6aa8f0', bot: '#3870c0', tint: 'rgba(50,100,200,0.12)', night: 0.25, warm: 0.40, phase: 'Late morning' },
-  { t: 18 * 60, top: '#5aa0f8', mid: '#7ac8f8', bot: '#4290d0', tint: 'rgba(65,140,220,0.08)', night: 0.15, warm: 0.45, phase: 'Midday' },
-  { t: 20 * 60, top: '#7ac8f8', mid: '#a8e0f8', bot: '#52b0f0', tint: 'rgba(80,160,230,0.04)', night: 0.10, warm: 0.50, phase: 'Afternoon' },
-  { t: 22 * 60, top: '#98d0fc', mid: '#c8e8fc', bot: '#6ab0e8', tint: 'rgba(100,180,230,0.02)', night: 0.08, warm: 0.60, phase: 'Evening' },
-  { t: 23 * 60, top: '#c8a080', mid: '#d8b898', bot: '#b08868', tint: 'rgba(150,130,95,0.25)', night: 0.45, warm: 0.85, phase: 'Golden hour' },
-  { t: 23 * 60 + 30, top: '#e8c8a0', mid: '#f8d0b8', bot: '#d8c090', tint: 'rgba(200,160,110,0.4)', night: 0.65, warm: 0.92, phase: 'Golden hour peak' },
-  { t: 23 * 60 + 60, top: '#f5c880', mid: '#f8d0a8', bot: '#e8b870', tint: 'rgba(220,150,50,0.55)', night: 0.75, warm: 0.95, phase: 'Sunset' },
-  { t: 23 * 60 + 90, top: '#e89868', mid: '#f8b880', bot: '#e08850', tint: 'rgba(220,130,40,0.7)', night: 0.80, warm: 0.97, phase: 'Dusk' },
-  { t: 24 * 60, top: '#0d0c20', mid: '#1a1a3e', bot: '#161028', tint: 'rgba(10,8,24,0.55)', night: 1, warm: 0.02, phase: 'Midnight' },
+  { t: 0, top: '#0a1326', mid: '#102038', bot: '#1a2b3f', tint: 'rgba(18,28,60,0.44)', night: 1, warm: 0 },
+  { t: 5 * 60, top: '#14243e', mid: '#3d3550', bot: '#8a5a52', tint: 'rgba(60,42,60,0.26)', night: 0.78, warm: 0.25 },
+  { t: 7 * 60, top: '#4f7ea3', mid: '#e0a47a', bot: '#f3cf9b', tint: 'rgba(255,190,130,0.10)', night: 0.08, warm: 0.55 },
+  { t: 12 * 60, top: '#5f9fc4', mid: '#9ec8d9', bot: '#e6d9ba', tint: 'rgba(255,244,220,0)', night: 0, warm: 0 },
+  { t: 17 * 60, top: '#4b7aa0', mid: '#d99b76', bot: '#f2c48d', tint: 'rgba(255,170,110,0.08)', night: 0.06, warm: 0.5 },
+  { t: 19 * 60 + 30, top: '#27345e', mid: '#9a5a68', bot: '#e08a5c', tint: 'rgba(90,50,70,0.2)', night: 0.55, warm: 0.35 },
+  { t: 21 * 60, top: '#0c172d', mid: '#14243e', bot: '#24364b', tint: 'rgba(16,26,56,0.4)', night: 1, warm: 0 },
+  { t: 24 * 60, top: '#0a1326', mid: '#102038', bot: '#1a2b3f', tint: 'rgba(18,28,60,0.44)', night: 1, warm: 0 },
 ];
 
 export const SAVE_PREFIX = 'cityforge.';

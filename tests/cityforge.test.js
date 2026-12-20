@@ -460,3 +460,25 @@ test('serialized state stays stable across save/load cycles', () => {
   assert.equal(idx(3, 4), 4 * GRID_W + 3);
   assert.ok(UPKEEP.road > 0 && UPKEEP.station > 0);
 });
+
+test('sky palette interpolation and phase names stay valid through the day', async () => {
+  const { skyAt, phaseAt } = await import('../js/render/sky.js');
+  for (let m = 0; m < 1440; m += 15) {
+    const s = skyAt(m);
+    for (const c of [...s.top, ...s.mid, ...s.bot]) assert.ok(Number.isFinite(c) && c >= 0 && c <= 255, `channel out of range at ${m}`);
+    assert.ok(s.night >= 0 && s.night <= 1);
+    assert.ok(s.warm >= 0 && s.warm <= 1);
+    assert.ok(typeof s.phase === 'string' && s.phase.length > 0);
+    assert.ok(/^rgba\(/.test(s.tintCss));
+  }
+  assert.equal(phaseAt(2 * 60), 'Night');
+  assert.equal(phaseAt(6 * 60), 'Dawn');
+  assert.equal(phaseAt(9 * 60), 'Morning');
+  assert.equal(phaseAt(14 * 60), 'Afternoon');
+  assert.equal(phaseAt(18 * 60), 'Golden hour');
+  assert.equal(phaseAt(20 * 60), 'Dusk');
+  assert.equal(phaseAt(22 * 60), 'Night');
+  assert.equal(phaseAt(-60), 'Night', 'negative minutes wrap cleanly');
+  assert.ok(skyAt(12 * 60).night < 0.05, 'midday is bright');
+  assert.ok(skyAt(0).night > 0.95, 'midnight is dark');
+});
